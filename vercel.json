@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/api/payments/webhook/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/pdf/[assessmentId]/route.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "env": {
+    "NEXT_PUBLIC_APP_NAME": "AI Readiness Assessment"
+  }
+}
